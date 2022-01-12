@@ -1,10 +1,10 @@
-### 登陆
+### 登陆==ok==
 
 > 同学生端
 
 
 
-### 所有所带班级
+### 所有所带班级==ok==
 
 > POST /api/teacher/course
 
@@ -15,7 +15,6 @@
 | 属性  |  类型  |      说明       |        备注        | 是否必填 |
 | :---: | :----: | :-------------: | :----------------: | :------: |
 | token | string | token，验证身份 |                    |    是    |
-|  id   |  int   |      学号       |                    |    是    |
 | year  | string |      学年       |     2021-2022      |    否    |
 | term  | string |      学期       | 第一学期、第二学期 |    否    |
 
@@ -46,7 +45,7 @@
 
 
 
-### 平时成绩与期末考试比例查看
+### 平时成绩与期末考试比例查看==ok==
 
 > POST  /api/teacher/proportion/get
 
@@ -56,9 +55,8 @@
 
 | 属性     | 类型 | 说明     | 备注 | 是否必填 |
 | -------- | ---- | -------- | ---- | -------- |
-| token    |      |          |      |          |
-| courseId | int  | 课程编号 |      |          |
-| id       | int  | 教师编号 |      |          |
+| token    |      |          |      | 是       |
+| courseId | int  | 课程编号 |      | 是       |
 
 #### 返回结果
 
@@ -72,7 +70,7 @@
 
 
 
-### 平时成绩与期末开始比例修改
+### 平时成绩与期末开始比例修改==ok==
 
 > POST  /api/teacher/proportion/update
 
@@ -84,7 +82,6 @@
 | ---------------- | ------ | ------------ | ---- | -------- |
 | token            |        |              |      |          |
 | courseId         | int    | 课程编号     |      |          |
-| id               | int    | 教师编号     |      |          |
 | normalProportion | double | 平时成绩占比 |      |          |
 | examProportion   | double | 考试成绩占比 |      |          |
 
@@ -92,29 +89,18 @@
 
 ##### data
 
-null
+
+| 属性             | 类型   | 说明         | 备注 |
+| ---------------- | ------ | ------------ | ---- |
+| normalProportion | double | 平时成绩占比 |      |
+| examProportion   | double | 考试成绩占比 |      |
+| id               | int    | 课程编号     |      |
 
 
 
-### 平时成绩项增加
+### 平时成绩项修改==ok==
 
-> POST /api/teacher/normalScore/item/add
-
-#### 请求参数
-
-##### Body
-
-#### 返回参数
-
-##### data
-
-
-
-
-
-### 平时成绩项删除
-
-> POST /api/teacher/normalScore/item/delete
+> POST /api/teacher/normalScore/item/update
 
 #### 请求参数
 
@@ -126,23 +112,9 @@ null
 
 
 
-### 平时成绩项修改
+### 平时成绩项查看==ok==
 
-> POST /api/teacher/normalScore/item/upadte
-
-#### 请求参数
-
-##### Body
-
-#### 返回参数
-
-##### data
-
-
-
-### 平时成绩项查看
-
-> POST /api/teacher/normalScore/item
+> POST /api/teacher/normalScore/item/get
 
 #### 请求参数
 
@@ -154,25 +126,9 @@ null
 
 
 
-### 平时成绩查看
+### 平时成绩查看==ok==
 
-> POST /api/teacher/normalScore
-
-#### 请求参数
-
-##### Body
-
-#### 返回参数
-
-##### data
-
-
-
-
-
-### 平时成绩增加（excel：下载模板文件）
-
-> POST /api/teacher/normalScore/add/excel
+> POST /api/teacher/normalScore/get
 
 #### 请求参数
 
@@ -184,7 +140,21 @@ null
 
 
 
-### 平时成绩增加（excel：上传文件）
+### 平时成绩增加（excel：下载模板文件）==ok==
+
+> POST /api/teacher/normalScore/download/excel
+
+#### 请求参数
+
+##### Body
+
+#### 返回参数
+
+##### data
+
+
+
+### 平时成绩增加（excel：上传文件）==ok==
 
 > POST /api/teacher/normalScore/upload/excel
 
@@ -198,7 +168,7 @@ null
 
 
 
-### 平时成绩增加（sql：上传文件）
+### 平时成绩增加（sql：上传文件）==ok==
 
 > POST /api/teacher/normalScore/upload/sql
 
@@ -212,7 +182,7 @@ null
 
 
 
-### 平时成绩增加（excel|sql|前端填写： 最终提交文件）
+### 平时成绩增加（json提交）==ok==
 
 > POST /api/teacher/normalScore/add
 
@@ -228,7 +198,7 @@ null
 
 
 
-### 平时成绩删除
+### 平时成绩删除==ok==
 
 >  POST /api/teacher/normalScore/delete
 
@@ -242,7 +212,7 @@ null
 
 
 
-### 平时成绩修改
+### 平时成绩修改==ok==
 
 > POST /api/teacher/normalScore/update
 
@@ -256,9 +226,9 @@ null
 
 
 
-### 考试成绩查看
+### 汇总成绩的查看==ok==
 
-> POST /api/teacher/normalScore/add/excel
+> POST /api/teacher/examScore/getFinal
 
 #### 请求参数
 
@@ -270,7 +240,21 @@ null
 
 
 
-### 考试成绩增加（excel：下载模板文件）
+### 考试成绩查看==ok==
+
+> POST /api/teacher/examScore/get
+
+#### 请求参数
+
+##### Body
+
+#### 返回参数
+
+##### data
+
+
+
+### 考试成绩增加（excel：下载模板文件）==ok==
 
 > POST /api/teacher/examScore/download/excel
 
@@ -284,7 +268,7 @@ null
 
 
 
-### 考试成绩增加（excel：上传文件）
+### 考试成绩增加（excel：上传文件）==ok==
 
 > POST /api/teacher/examScore/upload/excel
 
@@ -298,7 +282,7 @@ null
 
 
 
-### 考试成绩增加（sql：上传文件）
+### 考试成绩增加（sql：上传文件）==ok==
 
 > POST /api/teacher/examScore/upload/sql
 
@@ -312,7 +296,7 @@ null
 
 
 
-### 考试成绩增加（excel|sql|前端填写： 最终提交文件）
+### 考试成绩增加（json提交）==ok==
 
 > POST /api/teacher/examScore/add
 
